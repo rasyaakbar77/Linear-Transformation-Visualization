@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Linear Transformation & Eigen-Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+        <section class="canvas-wrap">
+            <canvas id="canvas" width="680" height="620"></canvas>
+        </section>
+
+        <aside class="panel">
+            <h1>Linear Transformation Lab</h1>
+            <p class="subtitle">Eksplorasi Matriks 2×2 & Eigen-Basis</p>
+
+            <div class="matrix-input">
+                <input id="mat-a" type="number" step="0.5" value="1" aria-label="a">
+                <input id="mat-b" type="number" step="0.5" value="0" aria-label="b">
+                <input id="mat-c" type="number" step="0.5" value="0" aria-label="c">
+                <input id="mat-d" type="number" step="0.5" value="1" aria-label="d">
+            </div>
+
+            <button id="apply-btn" class="primary">Terapkan Transformasi</button>
+
+            <label class="toggle">
+                <input id="show-eigen" type="checkbox" checked>
+                Tampilkan Garis Eigenvector
+            </label>
+
+            <div class="presets">
+                <span>Preset Uji:</span>
+                <button data-preset="identity">Identity</button>
+                <button data-preset="scaling">Scaling</button>
+                <button data-preset="shear">Shear</button>
+                <button data-preset="rotate90">Rotasi 90°</button>
+                <button data-preset="singular">Singular</button>
+            </div>
+
+            <div id="info-panel" class="info-panel"></div>
+        </aside>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
