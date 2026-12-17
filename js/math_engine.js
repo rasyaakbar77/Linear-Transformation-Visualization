@@ -65,7 +65,7 @@ export function calculateEigen(matrix) {
     const det = getDeterminant(matrix);
     const discriminant = (trace * trace) - (4 * det);
 
-    // Kasus 1: Diskriminan negatif -> Nilai eigen kompleks (tidak ada di ruang real 2D)
+    // Kasus 1: Diskriminan negatif : Nilai eigen kompleks 
     if (discriminant < -EPSILON) {
         return {
             hasRealEigen: false,
@@ -74,7 +74,7 @@ export function calculateEigen(matrix) {
         };
     }
 
-    // Kasus 2: Diskriminan nol -> Satu nilai eigen kembar (repeated eigenvalue)
+    // Kasus 2: Diskriminan nol : Satu nilai eigen yang bernilai sama
     if (isZero(discriminant)) {
         const lambda = trace / 2;
         const vectors = findEigenvectorsForLambda(matrix, lambda, true);
@@ -85,7 +85,7 @@ export function calculateEigen(matrix) {
         };
     }
 
-    // Kasus 3: Diskriminan positif -> Dua nilai eigen real berbeda
+    // Kasus 3: Diskriminan positif : Dua nilai eigen berbeda
     const sqrtDisc = Math.sqrt(discriminant);
     const lambda1 = (trace + sqrtDisc) / 2;
     const lambda2 = (trace - sqrtDisc) / 2;
@@ -104,14 +104,14 @@ export function calculateEigen(matrix) {
 }
 
 /**
- * Fungsi pembantu untuk menyelesaikan (A - lambda*I)v = 0
+ * Fungsi helper untuk menyelesaikan (A - lambda*I)v = 0
  */
 function findEigenvectorsForLambda(matrix, lambda, isRepeated) {
     const aMinusL = matrix.a - lambda;
     const dMinusL = matrix.d - lambda;
 
-    // Kasus khusus: Matriks kelipatan identitas (misal: Identity atau Uniform Scaling)
-    // Semua arah adalah vektor eigen, kita kembalikan basis standar i dan j
+    // Kasus khusus: Matriks kelipatan identitas 
+    // Semua arah adalah vektor eigen, maka mengembalikan basis standar i dan j
     if (isRepeated && isZero(aMinusL) && isZero(matrix.b) && isZero(matrix.c) && isZero(dMinusL)) {
         return [
             { x: 1, y: 0 },
