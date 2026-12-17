@@ -5,8 +5,8 @@ export class GridRenderer {
     constructor(canvas, scale = 55) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
-        this.scale = scale; // 1 unit matematika = 55 pixel
-        this.gridRange = 8; // Garis grid dari -8 sampai +8
+        this.scale = scale; 
+        this.gridRange = 8; 
     }
 
     /**
