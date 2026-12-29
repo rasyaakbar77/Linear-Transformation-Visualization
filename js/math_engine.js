@@ -47,7 +47,7 @@ export function interpolateMatrix(mStart, mEnd, t) {
 /**
  * Menormalisasi vektor agar panjangnya menjadi 1 unit
  */
-function normalizeVector(vec) {
+function normalizeVector(vec) { 
     const length = Math.hypot(vec.x, vec.y);
     if (isZero(length)) return { x: 0, y: 0 };
     return {
